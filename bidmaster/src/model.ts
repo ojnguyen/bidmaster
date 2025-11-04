@@ -2,8 +2,11 @@ export class Model {
     itemsToAuction: Item[];
     currentItem: Item | null;
     soldItems: Item[];
-    auctionStatus: boolean; // true if auction is ongoing, false if ended or not started
-    appStatus: boolean; // true if app is "running", false if not started or ended
+    appStatus: number; 
+    // 1 = not started
+    // 2 = user clicked start button but auction hasn't started yet
+    // 3 = auction is active
+    // 4 = auction ended, showing results
     totalProfit: number;
 
     // Auction BidMaster
@@ -14,8 +17,7 @@ export class Model {
         this.itemsToAuction = [];
         this.currentItem = null;
         this.soldItems = [];
-        this.auctionStatus = false;
-        this.appStatus = false;
+        this.appStatus = 1;
         this.totalProfit = 0;
     }
 }

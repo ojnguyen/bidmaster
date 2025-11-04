@@ -18,8 +18,7 @@ export default function Home() {
   function playBidMasterApp() {
     model.itemsToAuction = [];
     model.currentItem = null;
-    model.auctionStatus = false;
-    model.appStatus = true;
+    model.appStatus = 2;
     model.totalProfit = 0;
     model.soldItems = [];
     updateDisplay();
@@ -32,21 +31,20 @@ export default function Home() {
       return;
     }
 
-    model.auctionStatus = true;
+    model.appStatus = 3;
     updateDisplay();
   }
   
   // Function to end the auction
   function endAuction() {
-    if (!model.auctionStatus) {
+    if (model.appStatus !== 3) {
       alert("Auction is not currently active.");
       return;
     } else if (model.itemsToAuction.length > 0 || model.currentItem !== null) {
       alert("Cannot end auction while items are still being auctioned or are waiting to be auctioned.");
       return;
     }
-    model.auctionStatus = false;
-    model.appStatus = false;
+    model.appStatus = 4;
     updateDisplay();
   }
 
@@ -80,7 +78,7 @@ export default function Home() {
 
   // Function to sell the current item
   function sellItem() {
-    if (model.auctionStatus === false) {
+    if (model.appStatus !== 3) {
       alert("Auction is not currently active.");
       return;
     } else if (model.currentItem === null || model.currentItem.bids.length === 0) {
@@ -97,7 +95,7 @@ export default function Home() {
 
   // Function to move an item to current auction
   function auctionNextItem() {
-    if (model.auctionStatus === false) {
+    if (model.appStatus !== 3) {
       alert("Auction is not currently active.");
       return;
     } else if (model.itemsToAuction.length === 0) {
@@ -143,22 +141,26 @@ export default function Home() {
     }
   }
 
+  // appStatus is true AND auctionStatus is true: show full app
+  // appStatus is true AND auctionStatus is false: show app but auction not started
+  // appStatus is false AND auctionStatus is false: show play button only
+
   return (
     <div>
-      {!model.appStatus ? (
+      {model.appStatus === 1 ? (
       <div>
         <button onClick={playBidMasterApp}>Play BidMaster App</button>
       </div>
-      ) : (
+      ) : model.appStatus === 2 || model.appStatus === 3 ? (
       <div className={styles.page}>
         <main className={styles.main}>
           <h1>ITEMS TO BE AUCTIONED</h1>
             <ToAuctionItems
-              auctionStatus={model.auctionStatus}
+              appStatus={model.appStatus}
               itemsToAuction={model.itemsToAuction}
               addItem={addItem}
             />
-            {!model.auctionStatus ? (<button onClick={startAuction}>Start Auction</button>) : null}
+            {model.appStatus === 2 ? (<button onClick={startAuction}>Start Auction</button>) : null}
           <h1>CURRENT AUCTION</h1>
             <CurrentAuction
               currentItem={model.currentItem}
@@ -176,7 +178,15 @@ export default function Home() {
           <button onClick={endAuction}>End Auction</button>
         </main>
       </div>
-      )}
+      ) : model.appStatus === 4 ? (
+      <div className={styles.page}>
+        <main className={styles.main}>
+          <h1>Auction Finished</h1>
+          <h2>Total Profit: ${model.totalProfit.toFixed(2)}</h2>
+          <button onClick={playBidMasterApp}>Start New Auction</button>
+        </main>
+      </div>
+      ) : null}
     </div>
   );
 }

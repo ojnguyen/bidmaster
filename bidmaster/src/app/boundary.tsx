@@ -1,11 +1,11 @@
 import React from "react";
 import { Item, Bid } from "../model";
 
-function ToAuctionItems({ auctionStatus, itemsToAuction, addItem }) {
+function ToAuctionItems({ appStatus, itemsToAuction, addItem } : { appStatus: number; itemsToAuction: Item[]; addItem: () => void }) {
 
     return (
         <div>
-            {!auctionStatus ? (
+            {appStatus !== 3 ? (
             <div>
                 <input id="new-item-name" placeholder="Item Name"></input> 
                 <input id="new-item-description" placeholder="Item Description"></input>
@@ -23,7 +23,7 @@ function ToAuctionItems({ auctionStatus, itemsToAuction, addItem }) {
     );
 }
 
-function CurrentAuction({ currentItem, sellItem, auctionNextItem }) {
+function CurrentAuction({ currentItem, sellItem, auctionNextItem } : { currentItem: Item | null; sellItem: () => void; auctionNextItem: () => void }) {
     return (
         <div>
             {currentItem ? (
@@ -41,7 +41,7 @@ function CurrentAuction({ currentItem, sellItem, auctionNextItem }) {
     );
 }
 
-function SoldItems( { soldItems } ) {
+function SoldItems( { soldItems } : { soldItems: Item[] } ) {
     return (
         <div>
             <h3><b>Name</b> | <b>Description</b> | <b>Initial Price</b> | <b>Sold Price</b> | <b>Buyer</b></h3>
@@ -58,7 +58,7 @@ function SoldItems( { soldItems } ) {
     );
 }
 
-function BidPlacement({ currentItem, recordBid }) {
+function BidPlacement({ currentItem, recordBid } : { currentItem: Item | null; recordBid: () => void }) {
     return (
         <div>
             {currentItem ? (
