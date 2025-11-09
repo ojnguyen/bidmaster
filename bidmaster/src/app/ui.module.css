@@ -1,0 +1,60 @@
+.button {
+    background-color: rgba(122, 62, 255, 0.8); /* semi-transparent purple */
+    color: #fff; /* text stays fully opaque */
+    border: none;
+    border-radius: 10px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(122, 62, 255, 0.35); /* shadow stays visible */
+    transition: all 0.3s ease-in-out; /* combine transitions */
+}
+
+.button:hover {
+    background-color: rgba(122, 62, 255, 1); /* full opacity on hover */
+    box-shadow: 0 4px 12px rgba(122, 62, 255, 0.45);
+    transform: translateY(-1px);
+}
+
+.input {
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid var(--color-accent);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    transition: all 0.15s ease-in-out;
+}
+
+.input::placeholder {
+    font-family: 'Poppins', sans-serif;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+.input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(122, 62, 255, 0.25);
+}
+
+/* Play button pulse animation */
+.playButton {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(122, 62, 255, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 18px rgba(122, 62, 255, 0.45);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(122, 62, 255, 0.3);
+    }
+}

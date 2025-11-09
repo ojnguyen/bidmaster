@@ -1,7 +1,9 @@
 'use client';
 import React from "react";
 import { Model, Item, Bid } from "../model";
+import WelcomeScreen from "./welcomeScreen";
 import styles from "./page.module.css";
+import ui from "./ui.module.css";
 import { CurrentAuction, SoldItems, ToAuctionItems, BidPlacement } from "./boundary";
 
 // BOUNDARY OBJECT
@@ -34,7 +36,7 @@ export default function Home() {
     model.appStatus = 3;
     updateDisplay();
   }
-  
+
   // Function to end the auction
   function endAuction() {
     if (model.appStatus !== 3) {
@@ -68,12 +70,12 @@ export default function Home() {
     const newItem = new Item(itemName, itemDescription, itemInitialPrice);
 
     model.itemsToAuction.push(newItem);
-    
+
     itemNameInput.value = "";
     itemDescriptionInput.value = "";
     itemInitialPriceInput.value = "";
 
-    updateDisplay(); 
+    updateDisplay();
   }
 
   // Function to sell the current item
@@ -148,44 +150,44 @@ export default function Home() {
   return (
     <div>
       {model.appStatus === 1 ? (
-      <div>
-        <button onClick={playBidMasterApp}>Play BidMaster App</button>
-      </div>
+        <div>
+          <WelcomeScreen onStart={playBidMasterApp} />
+        </div>
       ) : model.appStatus === 2 || model.appStatus === 3 ? (
-      <div className={styles.page}>
-        <main className={styles.main}>
-          <h1>ITEMS TO BE AUCTIONED</h1>
+        <div className={styles.page}>
+          <main className={styles.main}>
+            <h1>ITEMS TO BE AUCTIONED</h1>
             <ToAuctionItems
               appStatus={model.appStatus}
               itemsToAuction={model.itemsToAuction}
               addItem={addItem}
             />
-            {model.appStatus === 2 ? (<button onClick={startAuction}>Start Auction</button>) : null}
-          <h1>CURRENT AUCTION</h1>
+            {model.appStatus === 2 ? (<button className={ui.button} onClick={startAuction}>Start Auction</button>) : null}
+            <h1>CURRENT AUCTION</h1>
             <CurrentAuction
               currentItem={model.currentItem}
               sellItem={sellItem}
               auctionNextItem={auctionNextItem}
             />
-            <h2>PLACE BID</h2>
+            <h2>BIDDERS</h2>
             <BidPlacement
               currentItem={model.currentItem}
               recordBid={recordBid}
             />
-          <h1>SOLD ITEMS</h1>
+            <h1>SOLD ITEMS</h1>
             <SoldItems soldItems={model.soldItems} />
-          <h2>Total Profit: ${model.totalProfit.toFixed(2)}</h2>
-          <button onClick={endAuction}>End Auction</button>
-        </main>
-      </div>
+            <h2>Total Profit: ${model.totalProfit.toFixed(2)}</h2>
+            <button className={ui.button} onClick={endAuction}>End Auction</button>
+          </main>
+        </div>
       ) : model.appStatus === 4 ? (
-      <div className={styles.page}>
-        <main className={styles.main}>
-          <h1>Auction Finished</h1>
-          <h2>Total Profit: ${model.totalProfit.toFixed(2)}</h2>
-          <button onClick={playBidMasterApp}>Start New Auction</button>
-        </main>
-      </div>
+        <div className={styles.page}>
+          <main className={styles.main}>
+            <h1>Auction Finished</h1>
+            <h2>Total Profit: ${model.totalProfit.toFixed(2)}</h2>
+            <button className={ui.button} onClick={playBidMasterApp}>Start New Auction</button>
+          </main>
+        </div>
       ) : null}
     </div>
   );
