@@ -185,7 +185,7 @@ export default function Home() {
           <main className={styles.main}>
             <h1>Auction Finished</h1>
             <h2>Total Profit: ${model.totalProfit.toFixed(2)}</h2>
-            <button className={ui.button} onClick={playBidMasterApp}>Start New Auction</button>
+            <button className={`${ui.button} ${ui.playButton}`} onClick={playBidMasterApp}>Start New Auction</button>
           </main>
         </div>
       ) : null}
