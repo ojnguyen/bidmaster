@@ -9,10 +9,6 @@ export class Model {
     // 4 = auction ended, showing results
     totalProfit: number;
 
-    // Auction BidMaster
-    //
-    // Keep track of items being auctioned
-    // ... Bidders, etc
     constructor() {
         this.itemsToAuction = [];
         this.currentItem = null;

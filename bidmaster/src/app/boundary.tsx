@@ -7,9 +7,9 @@ function ToAuctionItems({ appStatus, itemsToAuction, addItem } : { appStatus: nu
         <div>
             {appStatus !== 3 ? (
             <div>
-                <input id="new-item-name" placeholder="Item Name"></input> 
-                <input id="new-item-description" placeholder="Item Description"></input>
-                <input id="new-item-initial-price" placeholder="Item Initial Price"></input>
+                <input data-testid="new-item-name" id="new-item-name" placeholder="Item Name"></input> 
+                <input data-testid="new-item-description" id="new-item-description" placeholder="Item Description"></input>
+                <input data-testid="new-item-initial-price" id="new-item-initial-price" placeholder="Item Initial Price"></input>
                 <button onClick={() => {addItem()}}>Add Item</button>
             </div>
             ) : null}
@@ -73,8 +73,8 @@ function BidPlacement({ currentItem, recordBid } : { currentItem: Item | null; r
                             ))
                         )}
                     </ul>
-                    <input id="bidder-name" placeholder="Bidder Name" />
-                    <input id="bid-amount" placeholder="Bid Amount" />
+                    <input data-testid = "bidder-name" id="bidder-name" placeholder="Bidder Name" />
+                    <input data-testid = "bid-amount" id="bid-amount" placeholder="Bid Amount" />
                     <button onClick={() => recordBid()}>Place Bid</button>
                 </div>
             ) : (
