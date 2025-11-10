@@ -1,18 +1,20 @@
+/* css file for button and input field styling */
+
 .button {
-    background-color: rgba(122, 62, 255, 0.8); /* semi-transparent purple */
-    color: #fff; /* text stays fully opaque */
+    background-color: rgba(122, 62, 255, 0.8);
+    color: #fff;
     border: none;
     border-radius: 10px;
     padding: 0.7rem 1.5rem;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(122, 62, 255, 0.35); /* shadow stays visible */
-    transition: all 0.3s ease-in-out; /* combine transitions */
+    box-shadow: 0 3px 10px rgba(122, 62, 255, 0.35);
+    transition: all 0.3s ease-in-out;
 }
 
 .button:hover {
-    background-color: rgba(122, 62, 255, 1); /* full opacity on hover */
+    background-color: rgba(122, 62, 255, 1);
     box-shadow: 0 4px 12px rgba(122, 62, 255, 0.45);
     transform: translateY(-1px);
 }
@@ -39,7 +41,7 @@
     box-shadow: 0 0 0 3px rgba(122, 62, 255, 0.25);
 }
 
-/* Play button pulse animation */
+/* Button pulse animation */
 .playButton {
     animation: pulse 1.5s infinite;
 }

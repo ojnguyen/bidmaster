@@ -89,7 +89,7 @@ function BidPlacement({ currentItem, recordBid }: { currentItem: Item | null; re
                             <>
                                 <div className={styles.headerRow}>
                                     <span>Bidder</span>
-                                    <span>Amount</span>
+                                    <span>Bid Price</span>
                                 </div>
                                 <div className={styles.addFieldsCard}>
                                     {currentItem.bids.map((bid: Bid, index: number) => (
@@ -130,8 +130,8 @@ function SoldItems({ soldItems }: { soldItems: Item[] }) {
                         <div className={styles.headerRow}>
                             <span>Name</span>
                             <span>Description</span>
-                            <span>Initial</span>
-                            <span>Sold</span>
+                            <span>Initial Price</span>
+                            <span>Sold Price</span>
                             <span>Buyer</span>
                         </div>
                         <div className={styles.addFieldsCard}>

@@ -143,9 +143,10 @@ export default function Home() {
     }
   }
 
-  // appStatus is true AND auctionStatus is true: show full app
-  // appStatus is true AND auctionStatus is false: show app but auction not started
-  // appStatus is false AND auctionStatus is false: show play button only
+  // appStatus is 1: show menu screen
+  // appStatus is 2: show auction page but auction not started yet
+  // appStatus is 3: show auction page
+  // appStatus is 4: show auction page but auction ended
 
   return (
     <div>
